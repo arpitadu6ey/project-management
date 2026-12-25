@@ -31,12 +31,13 @@ export const createTask = async (req, res) => {
                 priority, 
                 assigneeId,
                 status,
+                type,
                 due_date: new Date(due_date)
             }
         })
 
         const taskWithAssignee = await prisma.task.findUnique({
-            wher: {id: task.id},
+            where: {id: task.id},
             include: {assignee: true}
         })
 

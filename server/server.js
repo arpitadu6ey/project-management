@@ -9,6 +9,9 @@ import { protect } from './middleware/authMiddleware.js';
 import projectRouter from './routes/projectRoutes.js';
 import taskRouter from './routes/taskRoutes.js';
 import commentRouter from './routes/commentRoutes.js';
+import net from "node:net";
+
+net.setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 const app = express();
 
